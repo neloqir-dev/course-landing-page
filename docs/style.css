@@ -13,11 +13,16 @@
   --display: "Zen Antique Soft", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 
-  --step--1: 0.875rem;
+  --go: #2f5d3a;
+  --go-deep: #224630;
+
+  /* 実在の申込ページ10件を測った範囲に合わせている
+     (本文14〜16px、行間1.5〜1.8倍、注記12px前後、題名は最大でも48px、文章の幅550〜770px)。 */
+  --step--1: 0.8125rem;
   --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.75rem;
-  --step-3: 2.5rem;
+  --step-1: 1.125rem;
+  --step-2: 1.375rem;
+  --step-3: 1.75rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -30,7 +35,7 @@ body {
   color: var(--eggplant);
   font-family: var(--body);
   font-size: var(--step-0);
-  line-height: 1.9;
+  line-height: 1.75;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -43,9 +48,9 @@ h2 {
   font-family: var(--display);
   font-weight: 400;
   font-size: var(--step-3);
-  line-height: 1.3;
+  line-height: 1.4;
   letter-spacing: 0.04em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 a { color: inherit; }
@@ -56,7 +61,7 @@ a { color: inherit; }
 }
 
 .wrap {
-  width: min(100% - 2.5rem, 60rem);
+  width: min(100% - 2.5rem, 48rem);
   margin-inline: auto;
 }
 
@@ -71,17 +76,19 @@ a { color: inherit; }
 
 .button {
   display: inline-block;
-  background: var(--eggplant);
-  color: var(--daikon);
+  background: var(--go);
+  color: #fff;
   border: 0;
   border-radius: 999px;
-  padding: 0.9rem 2.6rem;
-  font: 700 var(--step-1)/1.4 var(--body);
-  letter-spacing: 0.08em;
+  min-height: 3.25rem;
+  padding: 0.8rem 2.25rem;
+  font: 700 1rem/1.6 var(--body);
+  letter-spacing: 0.06em;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
-.button:hover { background: var(--cucumber); }
+.button:hover { background: var(--go-deep); }
 
 /* ---------- 冒頭: ページの上がそのまま、ぬか床になっている ---------- */
 .hero {
@@ -96,20 +103,20 @@ a { color: inherit; }
 .hero-inner {
   position: relative;
   z-index: 1;
-  width: min(100% - 2.5rem, 68rem);
+  width: min(100% - 2.5rem, 56rem);
   margin-inline: auto;
-  padding: 3rem 0 19rem;
+  padding: 2.5rem 0 17rem;
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-areas: "school title" "lead title";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "school title" "lead title" "cta title";
+  grid-template-rows: auto 1fr auto;
   column-gap: 3rem;
 }
 
 .hero-school {
   grid-area: school;
   font-family: var(--display);
-  font-size: var(--step-1);
+  font-size: 1rem;
   letter-spacing: 0.2em;
 }
 
@@ -118,7 +125,7 @@ a { color: inherit; }
   writing-mode: vertical-rl;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(2.6rem, min(6.4vw, 8.4vh), 5.5rem);
+  font-size: clamp(2.25rem, 3.75vw, 3rem);
   line-height: 1.5;
   letter-spacing: 0.08em;
   height: 9.2em;
@@ -133,12 +140,13 @@ a { color: inherit; }
   max-width: 27rem;
 }
 .hero-lead p { font-weight: 500; }
-.hero-lead .button { margin-top: 1.75rem; }
+.hero-cta { grid-area: cta; max-width: 27rem; margin-top: 1.5rem; }
 .hero-fact {
-  margin-top: 1rem;
+  margin-top: 0.6rem;
   font-size: var(--step--1);
   line-height: 1.7;
 }
+.hero-fact + .hero-fact { margin-top: 0.15rem; }
 
 .bed {
   position: absolute;
@@ -159,18 +167,18 @@ a { color: inherit; }
   color: var(--daikon);
 }
 .tabs-inner {
-  width: min(100% - 2.5rem, 60rem);
+  width: min(100% - 2.5rem, 48rem);
   margin-inline: auto;
   display: flex;
-  gap: 1.75rem;
+  gap: 1.5rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .tabs-inner::-webkit-scrollbar { display: none; }
 .tabs a {
   flex: none;
-  padding: 0.7rem 0;
-  font-size: 0.95rem;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -182,7 +190,7 @@ section[id] { scroll-margin-top: 3rem; }
 .pickle {
   background: var(--nuka-deep);
   color: var(--daikon);
-  padding: 1rem 0 5rem;
+  padding: 1rem 0 4rem;
   /* 上の波の絵との間に、細いすき間が出ないように少し重ねる */
   position: relative;
   margin-top: -2px;
@@ -191,11 +199,11 @@ section[id] { scroll-margin-top: 3rem; }
 .pickle-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
+  gap: 2.5rem;
   align-items: start;
 }
 
-.veg-choice { margin-top: 2rem; }
+.veg-choice { margin-top: 1.5rem; }
 .veg-choice legend, .hours span:first-child {
   font-weight: 700;
   font-size: var(--step--1);
@@ -210,10 +218,11 @@ section[id] { scroll-margin-top: 3rem; }
 .veg-buttons button {
   background: transparent;
   color: var(--daikon);
-  border: 2px solid var(--daikon);
+  border: 1px solid var(--daikon);
   border-radius: 999px;
-  padding: 0.45rem 1.2rem;
-  font: 500 var(--step-0)/1.4 var(--body);
+  min-height: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  font: 500 0.9375rem/1.4 var(--body);
   cursor: pointer;
 }
 .veg-buttons button[aria-pressed="true"] {
@@ -277,19 +286,19 @@ input[type="range"]::-moz-range-thumb {
 .result {
   background: var(--daikon);
   color: var(--eggplant);
-  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
-  padding: 2rem;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
 }
 .result-veg {
-  height: 3.25rem;
-  border-radius: 1.75rem;
-  margin-bottom: 1.5rem;
+  height: 2.5rem;
+  border-radius: 1.25rem;
+  margin-bottom: 1.25rem;
   transition: background-color 0.25s, width 0.25s;
 }
 .result-what { font-weight: 700; font-size: var(--step--1); letter-spacing: 0.06em; }
 .result-label {
   font-family: var(--display);
-  font-size: var(--step-3);
+  font-size: var(--step-2);
   line-height: 1.3;
 }
 .result-advice { margin-top: 0.5rem; font-weight: 500; }
@@ -302,11 +311,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ---------- 向いている人 ---------- */
-.fit { padding: 6rem 0 0; }
+.fit { padding: 4.5rem 0 0; }
 .fit-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
-.fit-grid > div { border-radius: 1.5rem; padding: 1.75rem 2rem; }
+.fit-grid > div { border-radius: 0.75rem; padding: 1.5rem; }
 .fit-yes { background: var(--nuka-pale); }
-.fit-no { border: 2px dashed var(--line); }
+.fit-no { border: 1px dashed var(--line); }
 .fit h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-1); margin-bottom: 0.75rem; }
 .fit li { position: relative; padding: 0.3rem 0 0.3rem 1.6rem; line-height: 1.7; }
 .fit li::before { content: ""; position: absolute; left: 0; top: 0.85em; }
@@ -314,20 +323,20 @@ input[type="range"]::-moz-range-thumb {
 .fit-no li::before { width: 0.9rem; height: 3px; background: var(--eggplant); top: 1.1em; }
 
 /* ---------- 4週間 ---------- */
-.weeks { padding: 6rem 0; }
+.weeks { padding: 4.5rem 0; }
 .section-lead { max-width: 36rem; }
 
 .week-list {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-top: 2px solid var(--eggplant);
 }
 .week-list li {
-  padding: 1.5rem 1.5rem 0 0;
+  padding: 1.25rem 1rem 0 0;
   position: relative;
 }
-.week-list li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.week-list li + li { padding-left: 1rem; border-left: 1px solid var(--line); }
 .week-list li::before {
   content: "";
   position: absolute;
@@ -354,23 +363,24 @@ input[type="range"]::-moz-range-thumb {
   color: var(--carrot);
   letter-spacing: 0.1em;
 }
-.week-list p { font-size: 0.95rem; }
+.week-list p { font-size: 0.875rem; }
 
 /* ---------- 届くもの ---------- */
 .kit {
   background: var(--cucumber);
   color: var(--daikon);
-  padding: 5.5rem 0;
+  padding: 4rem 0;
 }
 .kit h2 { color: var(--daikon); }
 .kit-grid {
   display: grid;
-  grid-template-columns: 5fr 7fr;
-  gap: 3.5rem;
+  grid-template-columns: 4fr 8fr;
+  gap: 2.5rem;
 }
+.kit-list { font-size: 0.9375rem; }
 .kit-list div {
   display: grid;
-  grid-template-columns: 13rem 1fr;
+  grid-template-columns: 11.5rem 1fr;
   gap: 1rem;
   padding: 0.9rem 0;
   border-bottom: 1px solid rgba(246, 246, 236, 0.35);
@@ -379,7 +389,8 @@ input[type="range"]::-moz-range-thumb {
 .kit-list dt { font-weight: 700; }
 
 /* ---------- 日程と受講料 ---------- */
-.terms { padding: 6rem 0; }
+.terms { padding: 4.5rem 0; }
+.term-table td { font-size: 0.9375rem; }
 .term-table-wrap { overflow-x: auto; }
 .term-table {
   width: 100%;
@@ -416,20 +427,21 @@ input[type="range"]::-moz-range-thumb {
 .pay dd { font-size: 0.95rem; line-height: 1.8; }
 
 .price {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 3rem;
+  gap: 2.5rem;
   align-items: center;
   background: var(--nuka-pale);
-  border-radius: 0.25rem 1.5rem 1.5rem 1.5rem;
-  padding: 2rem 2.5rem;
+  border-radius: 0.75rem;
+  padding: 1.5rem 2rem;
+  font-size: 0.9375rem;
 }
 .price-main { font-weight: 700; white-space: nowrap; }
 .price-figure {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 4rem;
+  font-size: 3rem;
   line-height: 1;
   margin-right: 0.2rem;
 }
@@ -447,23 +459,22 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ---------- 教える人 ---------- */
-.teacher { background: var(--nuka-pale); padding: 5.5rem 0; }
+.teacher { border-top: 1px solid var(--line); padding: 4.5rem 0 0; }
 .teacher-grid {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 3rem;
+  gap: 2rem;
   align-items: start;
-  max-width: 46rem;
 }
 .teacher-mark {
-  width: 8rem;
-  height: 8rem;
+  width: 6rem;
+  height: 6rem;
   border-radius: 50%;
   background: var(--eggplant);
   color: var(--nuka);
   font-family: var(--display);
-  font-size: 4.5rem;
-  line-height: 8rem;
+  font-size: 3.25rem;
+  line-height: 6rem;
   text-align: center;
 }
 .teacher-name {
@@ -474,20 +485,20 @@ input[type="range"]::-moz-range-thumb {
 .teacher-note { margin-top: 1rem; font-size: var(--step--1); }
 
 /* ---------- 受講した方の声 ---------- */
-.voices { padding: 6rem 0 0; max-width: 46rem; }
-.voices-empty { border: 2px dashed var(--line); border-radius: 1.5rem; padding: 1.5rem 1.75rem; }
+.voices { padding: 4.5rem 0 0; }
+.voices-empty { border: 1px dashed var(--line); border-radius: 0.75rem; padding: 1.25rem 1.5rem; font-size: 0.9375rem; }
 
 /* ---------- よくある質問 ---------- */
-.faq { padding: 6rem 0; max-width: 46rem; }
+.faq { padding: 4.5rem 0; }
 .faq-more { margin-top: 1.5rem; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-of-type { border-top: 2px solid var(--eggplant); }
 .faq summary {
   cursor: pointer;
   list-style: none;
-  padding: 1.2rem 2.5rem 1.2rem 0;
+  padding: 1rem 2.5rem 1rem 0;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1rem;
   position: relative;
 }
 .faq summary::-webkit-details-marker { display: none; }
@@ -510,34 +521,35 @@ input[type="range"]::-moz-range-thumb {
   background:
     radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.28) 0 1.5px, transparent 2px) 0 0 / 23px 19px,
     var(--nuka);
-  padding: 6rem 0 7rem;
+  padding: 4.5rem 0 5rem;
 }
 .apply-grid {
   display: grid;
   grid-template-columns: 5fr 7fr;
-  gap: 3.5rem;
+  gap: 2.5rem;
   align-items: start;
 }
 .apply-demo {
   margin-top: 1.25rem;
   padding: 1rem 1.25rem;
-  border: 2px dashed var(--eggplant);
-  border-radius: 0.75rem;
+  border: 1px dashed var(--eggplant);
+  border-radius: 0.5rem;
   font-size: var(--step--1);
   line-height: 1.8;
   font-weight: 500;
 }
 
 form {
-  background: var(--daikon);
-  border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
-  padding: 2.25rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 1.75rem;
 }
-.field { margin-bottom: 1.5rem; }
+.field { margin-bottom: 1.25rem; }
 .field > label, .field > legend {
   display: block;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  font-size: 0.9375rem;
+  margin-bottom: 0.35rem;
 }
 .optional { font-weight: 400; font-size: var(--step--1); margin-left: 0.5rem; }
 input[type="text"], input[type="email"], textarea {
@@ -545,16 +557,18 @@ input[type="text"], input[type="email"], textarea {
   font: inherit;
   color: inherit;
   background: #fff;
-  border: 2px solid var(--eggplant);
-  border-radius: 0.6rem;
-  padding: 0.7rem 0.9rem;
+  min-height: 3rem;
+  border: 1px solid #8d8496;
+  border-radius: 0.375rem;
+  padding: 0.6rem 0.8rem;
 }
 textarea { resize: vertical; line-height: 1.7; }
 .radio, .check {
   display: flex;
   gap: 0.6rem;
   align-items: center;
-  padding: 0.35rem 0;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 .radio input, .check input {
@@ -575,12 +589,12 @@ form .button { width: 100%; }
 .notice {
   margin-top: 1.25rem;
   padding: 1rem 1.25rem;
-  border-radius: 0.75rem;
-  background: var(--cucumber);
-  color: var(--daikon);
+  border-radius: 0.5rem;
+  background: var(--nuka-pale);
   font-weight: 500;
+  font-size: 0.9375rem;
 }
-.notice.is-error { background: #a1260d; }
+.notice.is-error { background: #a1260d; color: #fff; }
 
 /* ---------- 末尾 ---------- */
 .footer {
@@ -603,30 +617,38 @@ form .button { width: 100%; }
 
 /* ---------- 狭い画面 ---------- */
 @media (max-width: 52rem) {
-  :root { --step-3: 2rem; --step-2: 1.5rem; }
+  :root { --step-3: 1.375rem; --step-2: 1.25rem; }
+  body { font-size: 0.9375rem; }
+  .wrap, .hero-inner, .tabs-inner { width: min(100% - 2rem, 48rem); }
 
+  /* 説明は左、縦書きの見出しは右。ボタンは幅いっぱいにして、スクロールの前に見えるようにする */
   .hero-inner {
-    grid-template-columns: 1fr;
-    grid-template-areas: "school" "title" "lead";
-    grid-template-rows: auto auto auto;
-    padding: 2rem 0 13rem;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "school title" "lead title" "cta cta";
+    grid-template-rows: auto 1fr auto;
+    column-gap: 1rem;
+    padding: 1.25rem 0 9.5rem;
   }
+  .hero-school { font-size: 0.8125rem; }
   .hero-title {
-    justify-self: end;
-    font-size: clamp(2.4rem, 11vw, 3.6rem);
-    margin: 1rem 0 2.5rem;
+    font-size: clamp(1.75rem, 8.2vw, 2.25rem);
+    line-height: 1.45;
   }
-  .hero-lead { max-width: none; }
-  .bed { height: 12rem; }
+  .hero-lead { max-width: none; align-self: end; }
+  .hero-lead p { font-size: 0.875rem; line-height: 1.7; }
+  .hero-lead br { display: none; }
+  .hero-cta { max-width: none; margin-top: 1.25rem; }
+  .hero-cta .button { display: block; }
+  .bed { height: 9rem; }
 
-  .pickle { padding-bottom: 4rem; }
-  .pickle-grid, .kit-grid, .apply-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pickle { padding-bottom: 3rem; }
+  .pickle-grid, .kit-grid, .apply-grid { grid-template-columns: 1fr; gap: 2rem; }
 
-  .weeks, .terms, .faq { padding: 4rem 0; }
-  .fit, .voices { padding-top: 4rem; }
+  .weeks, .terms, .faq { padding: 3rem 0; }
+  .fit, .voices, .teacher { padding-top: 3rem; }
   .fit-grid, .pay { grid-template-columns: 1fr; }
   .fit-grid > div { padding: 1.5rem; }
-  .tabs-inner { gap: 1.25rem; }
+  .tabs-inner { gap: 1.1rem; }
   .legal dl div { grid-template-columns: 1fr; gap: 0; }
   .week-list { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--eggplant); }
   .week-list li, .week-list li + li {
@@ -635,15 +657,15 @@ form .button { width: 100%; }
   }
   .week-list li::before, .week-list li + li::before { top: 0.7rem; left: -8px; }
 
-  .kit, .teacher { padding: 4rem 0; }
+  .kit { padding: 3rem 0; }
   .kit-list div { grid-template-columns: 1fr; gap: 0; }
 
   .price { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.75rem; }
   .teacher-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-  .teacher-mark { width: 5.5rem; height: 5.5rem; font-size: 3rem; line-height: 5.5rem; }
+  .teacher-mark { width: 4.5rem; height: 4.5rem; font-size: 2.4rem; line-height: 4.5rem; }
 
-  .apply { padding: 4rem 0 5rem; }
-  form { padding: 1.5rem; }
+  .apply { padding: 3rem 0 6rem; }
+  form { padding: 1.25rem; }
 
   .sticky-cta {
     display: flex;
@@ -656,10 +678,10 @@ form .button { width: 100%; }
     right: 0.75rem;
     bottom: 0.75rem;
     z-index: 5;
-    background: var(--eggplant);
-    color: var(--daikon);
+    background: var(--go);
+    color: #fff;
     border-radius: 999px;
-    padding: 0.6rem 1rem;
+    padding: 0.5rem 1rem;
     letter-spacing: 0.06em;
     text-decoration: none;
     box-shadow: 0 6px 0 rgba(51, 35, 63, 0.25);
