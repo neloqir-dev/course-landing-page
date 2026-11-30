@@ -149,11 +149,15 @@
   });
 
   // ---------- スマートフォン用の、下に固定したボタン ----------
-  // 申込の欄が見えている間は、重ならないように隠す
+  // 冒頭の申込ボタンか、申込の欄が見えている間は、同じボタンが二重にならないように隠す
   var sticky = document.querySelector(".sticky-cta");
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      sticky.classList.toggle("is-hidden", entries[0].isIntersecting);
-    }, { threshold: 0.05 }).observe(document.getElementById("apply"));
+    var visible = {};
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { visible[entry.target.id || "hero"] = entry.isIntersecting; });
+      sticky.classList.toggle("is-hidden", Object.keys(visible).some(function (key) { return visible[key]; }));
+    }, { threshold: 0.05 });
+    watcher.observe(document.getElementById("apply"));
+    watcher.observe(document.querySelector(".hero-cta .button"));
   }
 })();

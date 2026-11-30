@@ -7,6 +7,7 @@
   --cucumber: #2f5d3a;
   --eggplant: #33233f;
   --carrot: #c9601a;
+  --carrot-text: #a04708; /* 小さな文字に使う、濃いめの橙 */
   --daikon: #f6f6ec;
   --line: #cfc7a6;
 
@@ -189,13 +190,14 @@ section[id] { scroll-margin-top: 3rem; }
 /* ---------- 漬け時間を試す ---------- */
 .pickle {
   background: var(--nuka-deep);
-  color: var(--daikon);
+  /* 白い文字では背景との差が足りないので、濃い紫の文字にしている */
+  color: var(--eggplant);
   padding: 1rem 0 4rem;
   /* 上の波の絵との間に、細いすき間が出ないように少し重ねる */
   position: relative;
   margin-top: -2px;
 }
-.pickle h2 { color: var(--daikon); }
+.pickle h2 { color: var(--eggplant); }
 .pickle-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -217,8 +219,8 @@ section[id] { scroll-margin-top: 3rem; }
 }
 .veg-buttons button {
   background: transparent;
-  color: var(--daikon);
-  border: 1px solid var(--daikon);
+  color: var(--eggplant);
+  border: 1px solid var(--eggplant);
   border-radius: 999px;
   min-height: 2.75rem;
   padding: 0.4rem 1.1rem;
@@ -226,8 +228,8 @@ section[id] { scroll-margin-top: 3rem; }
   cursor: pointer;
 }
 .veg-buttons button[aria-pressed="true"] {
-  background: var(--daikon);
-  color: var(--eggplant);
+  background: var(--eggplant);
+  color: var(--daikon);
   font-weight: 700;
 }
 
@@ -360,7 +362,7 @@ input[type="range"]::-moz-range-thumb {
   font-family: var(--body);
   font-weight: 700;
   font-size: var(--step--1);
-  color: var(--carrot);
+  color: var(--carrot-text);
   letter-spacing: 0.1em;
 }
 .week-list p { font-size: 0.875rem; }
@@ -419,7 +421,7 @@ input[type="range"]::-moz-range-thumb {
   display: block;
   font-size: var(--step--1);
   font-weight: 700;
-  color: var(--carrot);
+  color: var(--carrot-text);
 }
 .terms-note { margin-top: 0.75rem; font-size: var(--step--1); }
 .pay { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -603,7 +605,8 @@ form .button { width: 100%; }
   padding: 2.5rem 0 6rem;
   font-size: var(--step--1);
 }
-.footer p + p { margin-top: 0.5rem; }
+.footer p + p { margin-top: 0.25rem; }
+.footer a { display: inline-block; padding: 0.6rem 0; }
 
 /* ---------- 特定商取引法に基づく表記 ---------- */
 .legal { padding: 4rem 0 6rem; max-width: 46rem; }
