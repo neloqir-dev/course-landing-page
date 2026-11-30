@@ -136,14 +136,14 @@
       website: form.elements.website.value
     });
     var checked = Logic.validate(input, terms);
-    if (checked.spam) { showNotice("申し込みを受け付けました。", false); return; }
+    if (checked.spam) { showNotice("申込を受け付けました。", false); return; }
     showErrors(checked.errors);
     if (!checked.ok) {
       showNotice("入力内容をご確認ください。", true);
       return;
     }
     var chosen = termList.filter(function (t) { return t.id === input.term; })[0];
-    showNotice("申し込みを受け付けました。" + input.name + " さん、" + chosen.name +
+    showNotice("申込を受け付けました。" + input.name + " さん、" + chosen.name +
       "でお待ちしています。お支払い方法のご案内を、メールでお送りします。(見本のため、実際には送信していません)", false);
     form.reset();
   });

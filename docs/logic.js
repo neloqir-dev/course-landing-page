@@ -148,7 +148,7 @@
     else if ((terms || []).indexOf(input.term) === -1) errors.term = "選べない期が指定されています";
 
     if (input.note.length > 500) errors.note = "ご質問は500文字以内で入力してください";
-    if (!input.agree) errors.agree = "受講のきまりをご確認のうえ、チェックを入れてください";
+    if (!input.agree) errors.agree = "日程と、返金のきまりをご確認のうえ、チェックを入れてください";
 
     return { ok: Object.keys(errors).length === 0, spam: false, errors: errors };
   }
