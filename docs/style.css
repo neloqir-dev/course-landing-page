@@ -9,6 +9,8 @@
   --carrot: #c9601a;
   --carrot-text: #a04708; /* 小さな文字に使う、濃いめの橙 */
   --daikon: #f6f6ec;
+  --paper: #ffffff;
+  --leaf: #e9f1df; /* きゅうりの薄い緑。読む部分の地は白にして、色はここぞという所だけに使う */
   --line: #cfc7a6;
 
   --display: "Zen Antique Soft", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -32,7 +34,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--daikon);
+  background: var(--paper);
   color: var(--eggplant);
   font-family: var(--body);
   font-size: var(--step-0);
@@ -288,7 +290,7 @@ input[type="range"]::-moz-range-thumb {
 .result {
   background: var(--daikon);
   color: var(--eggplant);
-  border-radius: 0.75rem;
+  border-radius: 2px;
   padding: 1.5rem;
 }
 .result-veg {
@@ -313,56 +315,47 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* ---------- 向いている人 ---------- */
+/* 箱に入れず、線1本で左右に分ける */
 .fit { padding: 4.5rem 0 0; }
-.fit-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
-.fit-grid > div { border-radius: 0.75rem; padding: 1.5rem; }
-.fit-yes { background: var(--nuka-pale); }
-.fit-no { border: 1px dashed var(--line); }
-.fit h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-1); margin-bottom: 0.75rem; }
+.fit-grid { display: grid; grid-template-columns: 3fr 2fr; }
+.fit-yes { padding-right: 2rem; }
+.fit-no { padding-left: 2rem; border-left: 1px solid var(--eggplant); }
+.fit h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-1); margin-bottom: 0.5rem; }
 .fit li { position: relative; padding: 0.3rem 0 0.3rem 1.6rem; line-height: 1.7; }
-.fit li::before { content: ""; position: absolute; left: 0; top: 0.85em; }
+.fit li::before { content: ""; position: absolute; left: 0; }
 .fit-yes li::before { width: 0.9rem; height: 0.45rem; border-left: 3px solid var(--cucumber); border-bottom: 3px solid var(--cucumber); transform: rotate(-45deg); top: 0.7em; }
-.fit-no li::before { width: 0.9rem; height: 3px; background: var(--eggplant); top: 1.1em; }
+.fit-no li::before { width: 0.9rem; height: 2px; background: var(--eggplant); top: 1.1em; }
 
 /* ---------- 4週間 ---------- */
+/* 各週の絵が、1本のぬか床の上に並ぶ。冒頭の絵と同じ世界を、ここまで続ける */
 .weeks { padding: 4.5rem 0; }
 .section-lead { max-width: 36rem; }
 
 .week-list {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 2px solid var(--eggplant);
 }
-.week-list li {
-  padding: 1.25rem 1rem 0 0;
-  position: relative;
+.week-art {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  border-bottom: 0.5rem solid var(--nuka-deep);
 }
-.week-list li + li { padding-left: 1rem; border-left: 1px solid var(--line); }
-.week-list li::before {
-  content: "";
-  position: absolute;
-  top: -8px;
-  left: 0;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--eggplant);
-}
-.week-list li + li::before { left: -7px; }
+.week-text { padding: 1rem 1.25rem 0 0; }
 .week-list h3 {
   font-family: var(--display);
   font-weight: 400;
   font-size: var(--step-2);
   line-height: 1.4;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.4rem;
 }
 .week-no {
   display: block;
   font-family: var(--body);
   font-weight: 700;
   font-size: var(--step--1);
-  color: var(--carrot-text);
+  color: var(--cucumber);
   letter-spacing: 0.1em;
 }
 .week-list p { font-size: 0.875rem; }
@@ -379,6 +372,7 @@ input[type="range"]::-moz-range-thumb {
   grid-template-columns: 4fr 8fr;
   gap: 2.5rem;
 }
+.kit-art { display: block; width: 100%; max-width: 13rem; height: auto; margin-top: 1.5rem; }
 .kit-list { font-size: 0.9375rem; }
 .kit-list div {
   display: grid;
@@ -421,22 +415,22 @@ input[type="range"]::-moz-range-thumb {
   display: block;
   font-size: var(--step--1);
   font-weight: 700;
-  color: var(--carrot-text);
+  color: var(--cucumber);
 }
 .terms-note { margin-top: 0.75rem; font-size: var(--step--1); }
 .pay { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 .pay dt { font-weight: 700; }
 .pay dd { font-size: 0.95rem; line-height: 1.8; }
 
+/* 料金は箱に入れず、大きな数字そのものを見せる */
 .price {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--eggplant);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 2.5rem;
   align-items: center;
-  background: var(--nuka-pale);
-  border-radius: 0.75rem;
-  padding: 1.5rem 2rem;
   font-size: 0.9375rem;
 }
 .price-main { font-weight: 700; white-space: nowrap; }
@@ -448,16 +442,15 @@ input[type="range"]::-moz-range-thumb {
   margin-right: 0.2rem;
 }
 .price-main small { font-weight: 500; font-size: var(--step--1); }
-.price li { padding-left: 1.2em; position: relative; }
+.price li { padding-left: 1.4em; position: relative; }
 .price li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.8em;
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 50%;
-  background: var(--carrot);
+  top: 0.85em;
+  width: 0.8em;
+  height: 2px;
+  background: var(--cucumber);
 }
 
 /* ---------- 教える人 ---------- */
@@ -488,7 +481,7 @@ input[type="range"]::-moz-range-thumb {
 
 /* ---------- 受講した方の声 ---------- */
 .voices { padding: 4.5rem 0 0; }
-.voices-empty { border: 1px dashed var(--line); border-radius: 0.75rem; padding: 1.25rem 1.5rem; font-size: 0.9375rem; }
+.voices-empty { border-left: 3px solid var(--line); padding-left: 1.25rem; font-size: 0.9375rem; }
 
 /* ---------- よくある質問 ---------- */
 .faq { padding: 4.5rem 0; }
@@ -533,17 +526,18 @@ input[type="range"]::-moz-range-thumb {
 }
 .apply-demo {
   margin-top: 1.25rem;
-  padding: 1rem 1.25rem;
-  border: 1px dashed var(--eggplant);
-  border-radius: 0.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--eggplant);
   font-size: var(--step--1);
   line-height: 1.8;
   font-weight: 500;
 }
 
+/* 申込用紙。上の辺だけを太くして、紙の束から1枚めくった形にする */
 form {
   background: #fff;
-  border-radius: 0.75rem;
+  border-top: 0.5rem solid var(--eggplant);
+  border-radius: 2px;
   padding: 1.75rem;
 }
 .field { margin-bottom: 1.25rem; }
@@ -650,20 +644,20 @@ form .button { width: 100%; }
   .weeks, .terms, .faq { padding: 3rem 0; }
   .fit, .voices, .teacher { padding-top: 3rem; }
   .fit-grid, .pay { grid-template-columns: 1fr; }
-  .fit-grid > div { padding: 1.5rem; }
+  .fit-yes { padding-right: 0; }
+  .fit-no { padding: 1.25rem 0 0; margin-top: 1.25rem; border-left: 0; border-top: 1px solid var(--eggplant); }
   .tabs-inner { gap: 1.1rem; }
   .legal dl div { grid-template-columns: 1fr; gap: 0; }
-  .week-list { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--eggplant); }
-  .week-list li, .week-list li + li {
-    padding: 0 0 2rem 1.5rem;
-    border-left: 0;
-  }
-  .week-list li::before, .week-list li + li::before { top: 0.7rem; left: -8px; }
+  .week-list { grid-template-columns: 1fr; gap: 1.5rem; }
+  .week-list li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: start; }
+  .week-art { height: 4rem; }
+  .week-text { padding: 0; }
+  .kit-art { max-width: 9rem; margin-top: 1rem; }
 
   .kit { padding: 3rem 0; }
   .kit-list div { grid-template-columns: 1fr; gap: 0; }
 
-  .price { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.75rem; }
+  .price { grid-template-columns: 1fr; gap: 1rem; }
   .teacher-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .teacher-mark { width: 4.5rem; height: 4.5rem; font-size: 2.4rem; line-height: 4.5rem; }
 
