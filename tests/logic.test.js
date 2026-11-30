@@ -4,9 +4,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const Logic = require("../docs/logic.js");
 
-const TERMS = ["2027-01", "2027-02"];
+const TERMS = Logic.buildTerms("2026-11-30").map((t) => t.id);
 const valid = (over) => Logic.normalize(Object.assign(
-  { name: "見本 太郎", email: "taro@example.com", term: "2027-01", note: "", agree: true }, over));
+  { name: "見本 太郎", email: "taro@example.com", term: "2026-12-12", note: "", agree: true }, over));
 
 test("漬け時間が短いと浅漬けで、あと何時間かを伝える", () => {
   const state = Logic.pickleState("cucumber", 4);
@@ -65,14 +65,44 @@ test("人には見えない欄が埋まっていたら、自動投稿として�
   assert.equal(Logic.validate(valid({ website: "http://spam.example" }), TERMS).spam, true);
 });
 
-test("画面のフォームで選べる期が、日程の表にも載っている", () => {
-  const html = fs.readFileSync(path.join(__dirname, "../docs/index.html"), "utf8");
-  const values = [...html.matchAll(/name="term" value="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(values, TERMS);
-  for (const value of values) {
-    const [year, month] = value.split("-").map(Number);
-    assert.ok(html.includes(`<th scope="row">${year}年${month}月期</th>`));
+test("期は2つ作られ、最初の集まりは10日以上先の土曜になる", () => {
+  const terms = Logic.buildTerms("2026-11-30");
+  assert.equal(terms.length, 2);
+  assert.deepEqual(terms[0].sessions, ["2026-12-12", "2026-12-19", "2026-12-26", "2027-01-02"]);
+  assert.equal(terms[0].deadline, "2026-12-06");
+  assert.equal(terms[0].daysLeft, 6);
+  assert.equal(terms[1].id, "2027-01-09");
+  assert.equal(terms[0].name, "12月12日に始まる期");
+});
+
+test("どの日に開いても、しめきりが過ぎた期は出ない", () => {
+  let day = "2026-01-01";
+  for (let i = 0; i < 400; i++) {
+    const terms = Logic.buildTerms(day);
+    for (const term of terms) {
+      assert.ok(term.daysLeft >= 4, `${day}: ${term.daysLeft}`);
+      assert.equal(new Date(term.sessions[0] + "T00:00:00Z").getUTCDay(), 6);
+      assert.equal(new Date(term.deadline + "T00:00:00Z").getUTCDay(), 0);
+    }
+    const next = new Date(day + "T00:00:00Z");
+    next.setUTCDate(next.getUTCDate() + 1);
+    day = next.toISOString().slice(0, 10);
   }
+});
+
+test("しめきりまでの日数を、言葉にする", () => {
+  assert.equal(Logic.deadlineText({ daysLeft: 6 }), "しめきりまで、あと6日");
+  assert.equal(Logic.deadlineText({ daysLeft: 0 }), "今日がしめきり");
+  assert.equal(Logic.formatDate("2026-12-06"), "12月6日(日)");
+});
+
+test("返金のきまりが、ページと特定商取引法の表記で食い違っていない", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../docs/index.html"), "utf8");
+  const legal = fs.readFileSync(path.join(__dirname, "../docs/tokushoho.html"), "utf8");
+  assert.ok(html.split("申込のしめきり日までは、全額をお返しします").length - 1 >= 3);
+  assert.ok(legal.includes("申込のしめきり日までは、全額をお返しします"));
+  assert.ok(html.includes("9,800") && legal.includes("9,800円(税込)"));
+  assert.ok(html.includes('href="tokushoho.html"'));
 });
 
 test("ページ内のリンク先が、すべて存在する", () => {

@@ -25,8 +25,9 @@
       <div class="hero-lead">
         <p>4週間のオンライン講座「ぬか床のはじめかた」。<br>
         道具と糠が届いたその日に仕込み、週に一度の集まりで、手入れのこつを一緒に確かめます。</p>
-        <a class="button" href="#apply">申し込む</a>
-        <p class="hero-fact">2027年1月期と2月期を受付中。受講料 9,800円(税込・道具つき)</p>
+        <a class="button" href="#apply">期を選んで申し込む</a>
+        <p class="hero-fact" id="hero-fact">受講料 9,800円(税込・道具と送料を含む)</p>
+        <p class="hero-fact">申込のしめきり日までは、全額をお返しします。</p>
       </div>
     </div>
     <svg class="bed" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -51,6 +52,17 @@
       <path class="bed-surface" d="M0 215 C120 190 220 236 360 215 S600 186 760 215 S1010 240 1200 205 V300 H0Z"/>
     </svg>
   </header>
+
+  <nav class="tabs" aria-label="ページ内の移動">
+    <div class="tabs-inner">
+      <a href="#fit">向いている人</a>
+      <a href="#weeks">4週間の流れ</a>
+      <a href="#kit">届くもの</a>
+      <a href="#terms">日程と受講料</a>
+      <a href="#teacher">教える人</a>
+      <a href="#faq">質問</a>
+    </div>
+  </nav>
 
   <main>
     <section class="pickle" aria-labelledby="pickle-title">
@@ -79,7 +91,29 @@
       </div>
     </section>
 
-    <section class="wrap weeks" aria-labelledby="weeks-title">
+    <section class="wrap fit" id="fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">こんな人に向いています</h2>
+      <div class="fit-grid">
+        <div class="fit-yes">
+          <h3>向いている人</h3>
+          <ul>
+            <li>ぬか漬けを始めたいが、何をそろえればよいか分からない</li>
+            <li>前に始めて、においや水っぽさで続かなかった</li>
+            <li>毎日は混ぜられないので、自分に合う手入れを知りたい</li>
+            <li>本や動画だけでは、今の状態がよいのか判断できない</li>
+          </ul>
+        </div>
+        <div class="fit-no">
+          <h3>向いていない人</h3>
+          <ul>
+            <li>すでに自分のぬか床を、1年以上続けている</li>
+            <li>4週間のうち、家を2週間以上空ける予定がある</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap weeks" id="weeks" aria-labelledby="weeks-title">
       <h2 id="weeks-title">4週間でやること</h2>
       <p class="section-lead">毎週土曜の夜に、1時間のオンラインの集まりがあります。録画が残るので、参加できない週は後から見られます。</p>
       <ol class="week-list">
@@ -102,7 +136,7 @@
       </ol>
     </section>
 
-    <section class="kit" aria-labelledby="kit-title">
+    <section class="kit" id="kit" aria-labelledby="kit-title">
       <div class="wrap kit-grid">
         <div>
           <h2 id="kit-title">申し込むと届くもの</h2>
@@ -118,30 +152,32 @@
       </div>
     </section>
 
-    <section class="wrap terms" aria-labelledby="terms-title">
+    <section class="wrap terms" id="terms" aria-labelledby="terms-title">
       <h2 id="terms-title">日程と受講料</h2>
       <div class="term-table-wrap">
         <table class="term-table">
           <thead>
-            <tr><th scope="col">期</th><th scope="col">集まりの日(土曜 20時〜21時)</th><th scope="col">申込のしめきり</th></tr>
+            <tr><th scope="col">期</th><th scope="col">集まりの日(土曜 20時〜21時)</th><th scope="col">申込のしめきり</th><th scope="col">定員</th></tr>
           </thead>
-          <tbody>
-            <tr><th scope="row">2027年1月期</th><td>1月9日、16日、23日、30日</td><td>1月3日(日)</td></tr>
-            <tr><th scope="row">2027年2月期</th><td>2月6日、13日、20日、27日</td><td>1月31日(日)</td></tr>
-          </tbody>
+          <tbody id="term-rows"></tbody>
         </table>
       </div>
+      <p class="terms-note">日程は、見本のため、ページを開いた日に合わせて自動で作っています。</p>
       <div class="price">
         <p class="price-main"><span class="price-figure">9,800</span>円<small>(税込)</small></p>
         <ul>
           <li>道具一式と送料を含みます</li>
           <li>集まりの録画は、期の終わりから30日間見られます</li>
-          <li>開講の7日前までは、全額をお返しします</li>
+          <li>申込のしめきり日までは、全額をお返しします</li>
         </ul>
       </div>
+      <dl class="pay">
+        <div><dt>お支払い方法</dt><dd>クレジットカード、または銀行振込。申込のあとに届くメールからお手続きください。</dd></div>
+        <div><dt>お支払いの時期</dt><dd>申込から5日以内。道具は、お支払いの確認後にお送りします。</dd></div>
+      </dl>
     </section>
 
-    <section class="teacher" aria-labelledby="teacher-title">
+    <section class="teacher" id="teacher" aria-labelledby="teacher-title">
       <div class="wrap teacher-grid">
         <div class="teacher-mark" aria-hidden="true">糠</div>
         <div>
@@ -153,7 +189,12 @@
       </div>
     </section>
 
-    <section class="wrap faq" aria-labelledby="faq-title">
+    <section class="wrap voices" aria-labelledby="voices-title">
+      <h2 id="voices-title">受講した方の声</h2>
+      <p class="voices-empty">見本のページのため、声は載せていません。実際のページでは、受講した方の許可を得た感想を、ここに並べます。</p>
+    </section>
+
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">よくある質問</h2>
       <details>
         <summary>毎日、混ぜないといけませんか</summary>
@@ -171,6 +212,7 @@
         <summary>パソコンがなくても受けられますか</summary>
         <p>スマートフォンだけで受けられます。手元を映すことはないので、台所に置いて聞くだけでも大丈夫です。</p>
       </details>
+      <p class="faq-more">ほかに気になることは、<a href="#apply">申込フォームの「ご質問」の欄</a>に書いてください。申込の前にお答えします。</p>
     </section>
 
     <section class="apply" id="apply" aria-labelledby="apply-title">
@@ -178,6 +220,7 @@
         <div>
           <h2 id="apply-title">申し込む</h2>
           <p>送信すると、受講料のお支払い方法と、道具の届け先をうかがうメールが届きます。</p>
+          <p>申込のしめきり日までは、全額をお返しします。</p>
           <p class="apply-demo">見本のページのため、入力した内容は送信も保存もされません。画面の動きだけを確かめられます。</p>
         </div>
         <form id="apply-form" novalidate>
@@ -193,8 +236,7 @@
           </div>
           <fieldset class="field">
             <legend>参加する期</legend>
-            <label class="radio"><input type="radio" name="term" value="2027-01"> 2027年1月期(1月9日から)</label>
-            <label class="radio"><input type="radio" name="term" value="2027-02"> 2027年2月期(2月6日から)</label>
+            <div id="term-choices"></div>
             <p class="error" id="e-term" hidden></p>
           </fieldset>
           <div class="field">
@@ -210,7 +252,7 @@
             <label class="check"><input type="checkbox" name="agree"> 日程と、返金のきまりを確認しました</label>
             <p class="error" id="e-agree" hidden></p>
           </div>
-          <button class="button" type="submit">申し込む</button>
+          <button class="button" type="submit">この内容で申し込む</button>
           <p class="notice" id="notice" role="status" hidden></p>
         </form>
       </div>
@@ -220,11 +262,12 @@
   <footer class="footer">
     <div class="wrap">
       <p>このページは、申込ページの制作見本です。「糠と手の教室」と講座の内容、日程、料金、講師はすべて架空のものです。</p>
+      <p><a href="tokushoho.html">特定商取引法に基づく表記(見本)</a></p>
       <p><a href="https://github.com/neloqir-dev/course-landing-page">このページの作りと説明(GitHub)</a></p>
     </div>
   </footer>
 
-  <a class="sticky-cta" href="#apply">申し込む<span>9,800円(税込)</span></a>
+  <a class="sticky-cta" href="#apply"><strong>期を選んで申し込む</strong><span id="sticky-fact">9,800円(税込)</span></a>
 
   <script src="logic.js"></script>
   <script src="app.js"></script>

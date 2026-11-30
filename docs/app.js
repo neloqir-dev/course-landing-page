@@ -65,9 +65,40 @@
   // ---------- 申込 ----------
   var form = document.getElementById("apply-form");
   var notice = document.getElementById("notice");
-  var terms = Array.prototype.map.call(form.querySelectorAll('input[name="term"]'), function (input) {
-    return input.value;
+  // ---------- 開催する期(表、選ぶ欄、ボタンに添える1行) ----------
+  var today = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10); // 日本の日付
+  var termList = Logic.buildTerms(today);
+  var terms = termList.map(function (term) { return term.id; });
+
+  function cell(tag, text, attrs) {
+    var node = document.createElement(tag);
+    node.textContent = text;
+    Object.keys(attrs || {}).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  termList.forEach(function (term) {
+    var tr = document.createElement("tr");
+    tr.appendChild(cell("th", term.name, { scope: "row" }));
+    tr.appendChild(cell("td", term.sessions.map(Logic.formatShort).join("、")));
+    var deadline = cell("td", Logic.formatDate(term.deadline));
+    deadline.appendChild(cell("span", Logic.deadlineText(term), { class: "left" }));
+    tr.appendChild(deadline);
+    tr.appendChild(cell("td", term.capacity + "名"));
+    document.getElementById("term-rows").appendChild(tr);
+
+    var label = document.createElement("label");
+    label.className = "radio";
+    label.appendChild(cell("input", "", { type: "radio", name: "term", value: term.id }));
+    label.appendChild(cell("span", term.name + "(しめきり " + Logic.formatDate(term.deadline) + ")"));
+    document.getElementById("term-choices").appendChild(label);
   });
+
+  var next = termList[0];
+  var fact = Logic.formatShort(next.sessions[0]) + "に始まる期は、" + Logic.formatDate(next.deadline) + "しめきり";
+  document.getElementById("hero-fact").textContent = fact + "。受講料 9,800円(税込・道具と送料を含む)";
+  document.getElementById("sticky-fact").textContent = Logic.formatShort(next.deadline) + "しめきり・9,800円(税込)";
+
   var FIELDS = ["name", "email", "term", "note", "agree"];
 
   function showErrors(errors) {
@@ -111,9 +142,9 @@
       showNotice("入力内容をご確認ください。", true);
       return;
     }
-    var label = term.parentNode.textContent.trim();
-    showNotice("申し込みを受け付けました。" + input.name + " さん、" + label +
-      "でお待ちしています。(見本のため、実際には送信していません)", false);
+    var chosen = termList.filter(function (t) { return t.id === input.term; })[0];
+    showNotice("申し込みを受け付けました。" + input.name + " さん、" + chosen.name +
+      "でお待ちしています。お支払い方法のご案内を、メールでお送りします。(見本のため、実際には送信していません)", false);
     form.reset();
   });
 

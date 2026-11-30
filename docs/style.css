@@ -39,6 +39,7 @@ ol, ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 
 h2 {
+  text-wrap: balance;
   font-family: var(--display);
   font-weight: 400;
   font-size: var(--step-3);
@@ -148,6 +149,34 @@ a { color: inherit; }
   display: block;
 }
 .bed-surface { fill: var(--nuka-deep); }
+
+/* ---------- ページ内の目次 ---------- */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--eggplant);
+  color: var(--daikon);
+}
+.tabs-inner {
+  width: min(100% - 2.5rem, 60rem);
+  margin-inline: auto;
+  display: flex;
+  gap: 1.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs-inner::-webkit-scrollbar { display: none; }
+.tabs a {
+  flex: none;
+  padding: 0.7rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tabs a:hover { text-decoration: underline; text-underline-offset: 0.4em; }
+section[id] { scroll-margin-top: 3rem; }
 
 /* ---------- 漬け時間を試す ---------- */
 .pickle {
@@ -272,6 +301,18 @@ input[type="range"]::-moz-range-thumb {
   line-height: 1.8;
 }
 
+/* ---------- 向いている人 ---------- */
+.fit { padding: 6rem 0 0; }
+.fit-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; }
+.fit-grid > div { border-radius: 1.5rem; padding: 1.75rem 2rem; }
+.fit-yes { background: var(--nuka-pale); }
+.fit-no { border: 2px dashed var(--line); }
+.fit h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-1); margin-bottom: 0.75rem; }
+.fit li { position: relative; padding: 0.3rem 0 0.3rem 1.6rem; line-height: 1.7; }
+.fit li::before { content: ""; position: absolute; left: 0; top: 0.85em; }
+.fit-yes li::before { width: 0.9rem; height: 0.45rem; border-left: 3px solid var(--cucumber); border-bottom: 3px solid var(--cucumber); transform: rotate(-45deg); top: 0.7em; }
+.fit-no li::before { width: 0.9rem; height: 3px; background: var(--eggplant); top: 1.1em; }
+
 /* ---------- 4週間 ---------- */
 .weeks { padding: 6rem 0; }
 .section-lead { max-width: 36rem; }
@@ -363,6 +404,17 @@ input[type="range"]::-moz-range-thumb {
   white-space: nowrap;
 }
 
+.left {
+  display: block;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--carrot);
+}
+.terms-note { margin-top: 0.75rem; font-size: var(--step--1); }
+.pay { margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.pay dt { font-weight: 700; }
+.pay dd { font-size: 0.95rem; line-height: 1.8; }
+
 .price {
   margin-top: 3rem;
   display: grid;
@@ -421,8 +473,13 @@ input[type="range"]::-moz-range-thumb {
 }
 .teacher-note { margin-top: 1rem; font-size: var(--step--1); }
 
+/* ---------- 受講した方の声 ---------- */
+.voices { padding: 6rem 0 0; max-width: 46rem; }
+.voices-empty { border: 2px dashed var(--line); border-radius: 1.5rem; padding: 1.5rem 1.75rem; }
+
 /* ---------- よくある質問 ---------- */
 .faq { padding: 6rem 0; max-width: 46rem; }
+.faq-more { margin-top: 1.5rem; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq details:first-of-type { border-top: 2px solid var(--eggplant); }
 .faq summary {
@@ -534,6 +591,14 @@ form .button { width: 100%; }
 }
 .footer p + p { margin-top: 0.5rem; }
 
+/* ---------- 特定商取引法に基づく表記 ---------- */
+.legal { padding: 4rem 0 6rem; max-width: 46rem; }
+.legal h1 { font-family: var(--display); font-weight: 400; font-size: var(--step-3); line-height: 1.3; margin-bottom: 1rem; }
+.legal dl { margin-top: 2rem; border-top: 2px solid var(--eggplant); }
+.legal dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.legal dt { font-weight: 700; }
+.legal .back { display: inline-block; margin-top: 2rem; }
+
 .sticky-cta { display: none; }
 
 /* ---------- 狭い画面 ---------- */
@@ -558,6 +623,11 @@ form .button { width: 100%; }
   .pickle-grid, .kit-grid, .apply-grid { grid-template-columns: 1fr; gap: 2.5rem; }
 
   .weeks, .terms, .faq { padding: 4rem 0; }
+  .fit, .voices { padding-top: 4rem; }
+  .fit-grid, .pay { grid-template-columns: 1fr; }
+  .fit-grid > div { padding: 1.5rem; }
+  .tabs-inner { gap: 1.25rem; }
+  .legal dl div { grid-template-columns: 1fr; gap: 0; }
   .week-list { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--eggplant); }
   .week-list li, .week-list li + li {
     padding: 0 0 2rem 1.5rem;
@@ -577,9 +647,10 @@ form .button { width: 100%; }
 
   .sticky-cta {
     display: flex;
-    justify-content: center;
-    align-items: baseline;
-    gap: 0.75rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    line-height: 1.45;
     position: fixed;
     left: 0.75rem;
     right: 0.75rem;
@@ -588,9 +659,8 @@ form .button { width: 100%; }
     background: var(--eggplant);
     color: var(--daikon);
     border-radius: 999px;
-    padding: 0.85rem 1rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
+    padding: 0.6rem 1rem;
+    letter-spacing: 0.06em;
     text-decoration: none;
     box-shadow: 0 6px 0 rgba(51, 35, 63, 0.25);
     transition: transform 0.2s, opacity 0.2s;

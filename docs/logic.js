@@ -53,6 +53,64 @@
     };
   }
 
+  // ---------- 開催する期 ----------
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function addDays(date, days) {
+    var p = date.split("-").map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + days));
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+
+  function weekday(date) {
+    var p = date.split("-").map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+  }
+
+  function daysBetween(from, to) {
+    var a = from.split("-").map(Number), b = to.split("-").map(Number);
+    return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+  }
+
+  var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+  function formatDate(date) {
+    var p = date.split("-").map(Number);
+    return p[1] + "月" + p[2] + "日(" + WEEKDAYS[weekday(date)] + ")";
+  }
+  function formatShort(date) {
+    var p = date.split("-").map(Number);
+    return p[1] + "月" + p[2] + "日";
+  }
+
+  var TERM = { weeks: 4, capacity: 8, leadDays: 10, deadlineDaysBefore: 6, count: 2 };
+
+  // 見本なので、開いた日に合わせて「これから始まる期」を2つ作る。
+  // 集まりは毎週土曜。最初の土曜は、今日から10日以上先。しめきりは、その前の日曜。
+  function buildTerms(today) {
+    var start = addDays(today, TERM.leadDays);
+    while (weekday(start) !== 6) start = addDays(start, 1);
+    var terms = [];
+    for (var i = 0; i < TERM.count; i++) {
+      var first = addDays(start, i * TERM.weeks * 7);
+      var sessions = [];
+      for (var w = 0; w < TERM.weeks; w++) sessions.push(addDays(first, w * 7));
+      var deadline = addDays(first, -TERM.deadlineDaysBefore);
+      terms.push({
+        id: first,
+        name: formatShort(first) + "に始まる期",
+        sessions: sessions,
+        deadline: deadline,
+        daysLeft: daysBetween(today, deadline),
+        capacity: TERM.capacity
+      });
+    }
+    return terms;
+  }
+
+  function deadlineText(term) {
+    return term.daysLeft === 0 ? "今日がしめきり" : "しめきりまで、あと" + term.daysLeft + "日";
+  }
+
   function text(value) {
     return value == null ? "" : String(value);
   }
@@ -100,6 +158,10 @@
     MIN_HOURS: MIN_HOURS,
     MAX_HOURS: MAX_HOURS,
     pickleState: pickleState,
+    buildTerms: buildTerms,
+    deadlineText: deadlineText,
+    formatDate: formatDate,
+    formatShort: formatShort,
     normalize: normalize,
     validate: validate
   };
