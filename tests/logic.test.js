@@ -1,0 +1,81 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const Logic = require("../docs/logic.js");
+
+const TERMS = ["2027-01", "2027-02"];
+const valid = (over) => Logic.normalize(Object.assign(
+  { name: "見本 太郎", email: "taro@example.com", term: "2027-01", note: "", agree: true }, over));
+
+test("漬け時間が短いと浅漬けで、あと何時間かを伝える", () => {
+  const state = Logic.pickleState("cucumber", 4);
+  assert.equal(state.level, "light");
+  assert.match(state.advice, /あと2時間/);
+});
+
+test("めやすの幅に入っていれば、ちょうどよい(両端を含む)", () => {
+  assert.equal(Logic.pickleState("cucumber", 6).level, "just");
+  assert.equal(Logic.pickleState("cucumber", 10).level, "just");
+  assert.equal(Logic.pickleState("cucumber", 11).level, "deep");
+});
+
+test("同じ時間でも、野菜によって漬かり具合が変わる", () => {
+  assert.equal(Logic.pickleState("cucumber", 12).level, "deep");
+  assert.equal(Logic.pickleState("eggplant", 12).level, "just");
+  assert.equal(Logic.pickleState("carrot", 12).level, "light");
+});
+
+test("時間は2〜48時間の範囲に収め、色の濃さは0〜1で返す", () => {
+  assert.equal(Logic.pickleState("daikon", 0).hours, 2);
+  assert.equal(Logic.pickleState("daikon", 0).depth, 0);
+  assert.equal(Logic.pickleState("daikon", 999).hours, 48);
+  assert.equal(Logic.pickleState("daikon", 999).depth, 1);
+});
+
+test("知らない野菜や、数でない時間には何も返さない", () => {
+  assert.equal(Logic.pickleState("tomato", 8), null);
+  assert.equal(Logic.pickleState("cucumber", "abc"), null);
+});
+
+test("正しい申込は通る", () => {
+  assert.deepEqual(Logic.validate(valid(), TERMS), { ok: true, spam: false, errors: {} });
+});
+
+test("全角で入れたメールアドレスは半角にそろえる", () => {
+  const input = valid({ email: " Ｔａｒｏ＠ｅｘａｍｐｌｅ．ｃｏｍ " });
+  assert.equal(input.email, "taro@example.com");
+  assert.equal(Logic.validate(input, TERMS).ok, true);
+});
+
+test("足りない欄は、欄ごとに案内する", () => {
+  const result = Logic.validate(Logic.normalize({}), TERMS);
+  assert.equal(result.ok, false);
+  assert.deepEqual(Object.keys(result.errors).sort(), ["agree", "email", "name", "term"]);
+});
+
+test("形のおかしいメールアドレス、選べない期、長すぎる質問は断る", () => {
+  assert.ok(Logic.validate(valid({ email: "taro@example" }), TERMS).errors.email);
+  assert.ok(Logic.validate(valid({ term: "2030-01" }), TERMS).errors.term);
+  assert.ok(Logic.validate(valid({ note: "あ".repeat(501) }), TERMS).errors.note);
+  assert.equal(Logic.validate(valid({ note: "あ".repeat(500) }), TERMS).ok, true);
+});
+
+test("人には見えない欄が埋まっていたら、自動投稿として扱う", () => {
+  assert.equal(Logic.validate(valid({ website: "http://spam.example" }), TERMS).spam, true);
+});
+
+test("画面のフォームで選べる期が、日程の表にも載っている", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../docs/index.html"), "utf8");
+  const values = [...html.matchAll(/name="term" value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(values, TERMS);
+  for (const value of values) {
+    const [year, month] = value.split("-").map(Number);
+    assert.ok(html.includes(`<th scope="row">${year}年${month}月期</th>`));
+  }
+});
+
+test("ページ内のリンク先が、すべて存在する", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../docs/index.html"), "utf8");
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), m[1]);
+});

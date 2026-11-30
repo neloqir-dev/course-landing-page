@@ -1,0 +1,605 @@
+/* ぬか床の講座の申込ページ。
+   色は台所にあるものから取っている: 糠、きゅうり、なす、にんじん、だいこん。 */
+:root {
+  --nuka: #d8b55c;
+  --nuka-deep: #b48a34;
+  --nuka-pale: #f1e6c4;
+  --cucumber: #2f5d3a;
+  --eggplant: #33233f;
+  --carrot: #c9601a;
+  --daikon: #f6f6ec;
+  --line: #cfc7a6;
+
+  --display: "Zen Antique Soft", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: 2.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--daikon);
+  color: var(--eggplant);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.9;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ol, ul, dl, dd, fieldset, legend { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--step-3);
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.25rem;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--carrot);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 60rem);
+  margin-inline: auto;
+}
+
+.sample-note {
+  background: var(--eggplant);
+  color: var(--daikon);
+  font-size: var(--step--1);
+  line-height: 1.6;
+  padding: 0.5rem 1.25rem;
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  background: var(--eggplant);
+  color: var(--daikon);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 2.6rem;
+  font: 700 var(--step-1)/1.4 var(--body);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--cucumber); }
+
+/* ---------- 冒頭: ページの上がそのまま、ぬか床になっている ---------- */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.28) 0 1.5px, transparent 2px) 0 0 / 23px 19px,
+    radial-gradient(circle at 70% 60%, rgba(120, 84, 20, 0.22) 0 1.5px, transparent 2px) 0 0 / 31px 27px,
+    var(--nuka);
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+  padding: 3rem 0 19rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "school title" "lead title";
+  grid-template-rows: auto 1fr;
+  column-gap: 3rem;
+}
+
+.hero-school {
+  grid-area: school;
+  font-family: var(--display);
+  font-size: var(--step-1);
+  letter-spacing: 0.2em;
+}
+
+.hero-title {
+  grid-area: title;
+  writing-mode: vertical-rl;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, min(6.4vw, 8.4vh), 5.5rem);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  height: 9.2em;
+}
+.hero-title span { display: block; }
+.hero-title span:nth-child(2) { padding-top: 1.1em; }
+.hero-title span:nth-child(3) { padding-top: 2.2em; }
+
+.hero-lead {
+  grid-area: lead;
+  align-self: end;
+  max-width: 27rem;
+}
+.hero-lead p { font-weight: 500; }
+.hero-lead .button { margin-top: 1.75rem; }
+.hero-fact {
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  line-height: 1.7;
+}
+
+.bed {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.bed-surface { fill: var(--nuka-deep); }
+
+/* ---------- 漬け時間を試す ---------- */
+.pickle {
+  background: var(--nuka-deep);
+  color: var(--daikon);
+  padding: 1rem 0 5rem;
+  /* 上の波の絵との間に、細いすき間が出ないように少し重ねる */
+  position: relative;
+  margin-top: -2px;
+}
+.pickle h2 { color: var(--daikon); }
+.pickle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.veg-choice { margin-top: 2rem; }
+.veg-choice legend, .hours span:first-child {
+  font-weight: 700;
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+}
+.veg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.veg-buttons button {
+  background: transparent;
+  color: var(--daikon);
+  border: 2px solid var(--daikon);
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  font: 500 var(--step-0)/1.4 var(--body);
+  cursor: pointer;
+}
+.veg-buttons button[aria-pressed="true"] {
+  background: var(--daikon);
+  color: var(--eggplant);
+  font-weight: 700;
+}
+
+.hours {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 2rem;
+}
+.hours output {
+  font-family: var(--display);
+  font-size: var(--step-2);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--eggplant);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--eggplant);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2rem;
+  height: 2rem;
+  margin-top: calc(-1rem + 3px);
+  border-radius: 50%;
+  background: var(--daikon);
+  border: 3px solid var(--eggplant);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--daikon);
+  border: 3px solid var(--eggplant);
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--step--1);
+}
+
+.result {
+  background: var(--daikon);
+  color: var(--eggplant);
+  border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
+  padding: 2rem;
+}
+.result-veg {
+  height: 3.25rem;
+  border-radius: 1.75rem;
+  margin-bottom: 1.5rem;
+  transition: background-color 0.25s, width 0.25s;
+}
+.result-what { font-weight: 700; font-size: var(--step--1); letter-spacing: 0.06em; }
+.result-label {
+  font-family: var(--display);
+  font-size: var(--step-3);
+  line-height: 1.3;
+}
+.result-advice { margin-top: 0.5rem; font-weight: 500; }
+.result-note {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--step--1);
+  line-height: 1.8;
+}
+
+/* ---------- 4週間 ---------- */
+.weeks { padding: 6rem 0; }
+.section-lead { max-width: 36rem; }
+
+.week-list {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--eggplant);
+}
+.week-list li {
+  padding: 1.5rem 1.5rem 0 0;
+  position: relative;
+}
+.week-list li + li { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.week-list li::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--eggplant);
+}
+.week-list li + li::before { left: -7px; }
+.week-list h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--step-2);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+.week-no {
+  display: block;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: var(--step--1);
+  color: var(--carrot);
+  letter-spacing: 0.1em;
+}
+.week-list p { font-size: 0.95rem; }
+
+/* ---------- 届くもの ---------- */
+.kit {
+  background: var(--cucumber);
+  color: var(--daikon);
+  padding: 5.5rem 0;
+}
+.kit h2 { color: var(--daikon); }
+.kit-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 3.5rem;
+}
+.kit-list div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(246, 246, 236, 0.35);
+}
+.kit-list div:first-child { border-top: 1px solid rgba(246, 246, 236, 0.35); }
+.kit-list dt { font-weight: 700; }
+
+/* ---------- 日程と受講料 ---------- */
+.terms { padding: 6rem 0; }
+.term-table-wrap { overflow-x: auto; }
+.term-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 34rem;
+}
+.term-table th, .term-table td {
+  text-align: left;
+  padding: 1rem 1rem 1rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.term-table thead th {
+  font-size: var(--step--1);
+  border-bottom: 2px solid var(--eggplant);
+  padding-bottom: 0.5rem;
+}
+.term-table tbody th {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--step-1);
+  white-space: nowrap;
+}
+
+.price {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: center;
+  background: var(--nuka-pale);
+  border-radius: 0.25rem 1.5rem 1.5rem 1.5rem;
+  padding: 2rem 2.5rem;
+}
+.price-main { font-weight: 700; white-space: nowrap; }
+.price-figure {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 4rem;
+  line-height: 1;
+  margin-right: 0.2rem;
+}
+.price-main small { font-weight: 500; font-size: var(--step--1); }
+.price li { padding-left: 1.2em; position: relative; }
+.price li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--carrot);
+}
+
+/* ---------- 教える人 ---------- */
+.teacher { background: var(--nuka-pale); padding: 5.5rem 0; }
+.teacher-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3rem;
+  align-items: start;
+  max-width: 46rem;
+}
+.teacher-mark {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  background: var(--eggplant);
+  color: var(--nuka);
+  font-family: var(--display);
+  font-size: 4.5rem;
+  line-height: 8rem;
+  text-align: center;
+}
+.teacher-name {
+  font-family: var(--display);
+  font-size: var(--step-2);
+  margin-bottom: 0.5rem;
+}
+.teacher-note { margin-top: 1rem; font-size: var(--step--1); }
+
+/* ---------- よくある質問 ---------- */
+.faq { padding: 6rem 0; max-width: 46rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 2px solid var(--eggplant); }
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.2rem 2.5rem 1.2rem 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  position: relative;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-right: 2px solid var(--eggplant);
+  border-bottom: 2px solid var(--eggplant);
+  transform: translateY(-70%) rotate(45deg);
+}
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq details p { padding: 0 2.5rem 1.4rem 0; }
+
+/* ---------- 申込 ---------- */
+.apply {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.28) 0 1.5px, transparent 2px) 0 0 / 23px 19px,
+    var(--nuka);
+  padding: 6rem 0 7rem;
+}
+.apply-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+.apply-demo {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--eggplant);
+  border-radius: 0.75rem;
+  font-size: var(--step--1);
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+form {
+  background: var(--daikon);
+  border-radius: 1.5rem 1.5rem 0.25rem 1.5rem;
+  padding: 2.25rem;
+}
+.field { margin-bottom: 1.5rem; }
+.field > label, .field > legend {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+.optional { font-weight: 400; font-size: var(--step--1); margin-left: 0.5rem; }
+input[type="text"], input[type="email"], textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--eggplant);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.9rem;
+}
+textarea { resize: vertical; line-height: 1.7; }
+.radio, .check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+.radio input, .check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--cucumber);
+  flex: none;
+}
+.error {
+  margin-top: 0.4rem;
+  color: #a1260d;
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+[aria-invalid="true"] { border-color: #a1260d !important; }
+.hp { position: absolute; left: -9999px; }
+form .button { width: 100%; }
+.notice {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--cucumber);
+  color: var(--daikon);
+  font-weight: 500;
+}
+.notice.is-error { background: #a1260d; }
+
+/* ---------- 末尾 ---------- */
+.footer {
+  background: var(--eggplant);
+  color: var(--daikon);
+  padding: 2.5rem 0 6rem;
+  font-size: var(--step--1);
+}
+.footer p + p { margin-top: 0.5rem; }
+
+.sticky-cta { display: none; }
+
+/* ---------- 狭い画面 ---------- */
+@media (max-width: 52rem) {
+  :root { --step-3: 2rem; --step-2: 1.5rem; }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "school" "title" "lead";
+    grid-template-rows: auto auto auto;
+    padding: 2rem 0 13rem;
+  }
+  .hero-title {
+    justify-self: end;
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+    margin: 1rem 0 2.5rem;
+  }
+  .hero-lead { max-width: none; }
+  .bed { height: 12rem; }
+
+  .pickle { padding-bottom: 4rem; }
+  .pickle-grid, .kit-grid, .apply-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+  .weeks, .terms, .faq { padding: 4rem 0; }
+  .week-list { grid-template-columns: 1fr; border-top: 0; border-left: 2px solid var(--eggplant); }
+  .week-list li, .week-list li + li {
+    padding: 0 0 2rem 1.5rem;
+    border-left: 0;
+  }
+  .week-list li::before, .week-list li + li::before { top: 0.7rem; left: -8px; }
+
+  .kit, .teacher { padding: 4rem 0; }
+  .kit-list div { grid-template-columns: 1fr; gap: 0; }
+
+  .price { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.75rem; }
+  .teacher-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .teacher-mark { width: 5.5rem; height: 5.5rem; font-size: 3rem; line-height: 5.5rem; }
+
+  .apply { padding: 4rem 0 5rem; }
+  form { padding: 1.5rem; }
+
+  .sticky-cta {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.75rem;
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 5;
+    background: var(--eggplant);
+    color: var(--daikon);
+    border-radius: 999px;
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    box-shadow: 0 6px 0 rgba(51, 35, 63, 0.25);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .sticky-cta span { font-weight: 400; font-size: var(--step--1); letter-spacing: 0; }
+  .sticky-cta.is-hidden { transform: translateY(150%); opacity: 0; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

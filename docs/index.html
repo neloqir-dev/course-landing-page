@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ぬか床のはじめかた|4週間のオンライン講座(制作見本)</title>
+  <meta name="description" content="架空のオンライン講座を題材にした、申込ページの制作見本です。申込内容はどこにも送信されません。">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="sample-note">制作見本です。講座・教室・講師は架空で、申込内容はどこにも送信されません。</p>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-school">糠と手の教室</p>
+      <h1 class="hero-title">
+        <span>ぬか床は、</span>
+        <span>毎日さわると、</span>
+        <span>うまくなる。</span>
+      </h1>
+      <div class="hero-lead">
+        <p>4週間のオンライン講座「ぬか床のはじめかた」。<br>
+        道具と糠が届いたその日に仕込み、週に一度の集まりで、手入れのこつを一緒に確かめます。</p>
+        <a class="button" href="#apply">申し込む</a>
+        <p class="hero-fact">2027年1月期と2月期を受付中。受講料 9,800円(税込・道具つき)</p>
+      </div>
+    </div>
+    <svg class="bed" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g class="veg">
+        <g transform="translate(170 150) rotate(-24)">
+          <rect x="-22" y="-150" width="44" height="260" rx="22" fill="#3f7a45"/>
+          <rect x="-22" y="-150" width="14" height="260" rx="7" fill="#5a9a55" opacity=".7"/>
+        </g>
+        <g transform="translate(470 170) rotate(14)">
+          <path d="M0 -150 C46 -130 54 20 30 110 L-30 110 C-54 20 -46 -130 0 -150Z" fill="#4a2f5e"/>
+          <path d="M-16 -150 q16 -22 32 0 q-4 18 -16 20 q-12 -2 -16 -20Z" fill="#2f5d3a"/>
+        </g>
+        <g transform="translate(790 170) rotate(-10)">
+          <path d="M-26 -130 L26 -130 L8 120 L-8 120Z" fill="#e07a2b"/>
+          <path d="M-10 -130 q-6 -40 -30 -46 M0 -130 q2 -46 0 -60 M10 -130 q8 -38 30 -44" stroke="#2f5d3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(1040 160) rotate(20)">
+          <rect x="-34" y="-130" width="68" height="250" rx="30" fill="#f4f3e6"/>
+          <path d="M-18 -130 q-4 -36 -26 -40 M0 -130 q0 -40 0 -52 M18 -130 q6 -34 26 -38" stroke="#3f7a45" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <path class="bed-surface" d="M0 215 C120 190 220 236 360 215 S600 186 760 215 S1010 240 1200 205 V300 H0Z"/>
+    </svg>
+  </header>
+
+  <main>
+    <section class="pickle" aria-labelledby="pickle-title">
+      <div class="wrap pickle-grid">
+        <div>
+          <h2 id="pickle-title">何時間、漬けますか</h2>
+          <p>同じぬか床でも、野菜と時間で味が変わります。野菜を選び、つまみを動かして、漬かり具合を確かめてください。</p>
+          <fieldset class="veg-choice">
+            <legend>野菜</legend>
+            <div id="veg-buttons" class="veg-buttons"></div>
+          </fieldset>
+          <label class="hours" for="hours">
+            <span>漬ける時間</span>
+            <output id="hours-out" for="hours">8時間</output>
+          </label>
+          <input id="hours" type="range" min="2" max="48" step="1" value="8">
+          <p class="scale" aria-hidden="true"><span>2時間</span><span>1日</span><span>2日</span></p>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="result-veg" id="result-veg" aria-hidden="true"></div>
+          <p class="result-what" id="result-what"></p>
+          <p class="result-label" id="result-label"></p>
+          <p class="result-advice" id="result-advice"></p>
+          <p class="result-note">室温20度前後でのめやすです。夏は短く、冬は長くなります。講座では、自分の台所での加減を見つけていきます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap weeks" aria-labelledby="weeks-title">
+      <h2 id="weeks-title">4週間でやること</h2>
+      <p class="section-lead">毎週土曜の夜に、1時間のオンラインの集まりがあります。録画が残るので、参加できない週は後から見られます。</p>
+      <ol class="week-list">
+        <li>
+          <h3><span class="week-no">第1週</span>仕込む</h3>
+          <p>届いた糠に塩と水を合わせ、捨て漬けを始めます。混ぜ方と、容器の置き場所を決めます。</p>
+        </li>
+        <li>
+          <h3><span class="week-no">第2週</span>育てる</h3>
+          <p>においと手ざわりの変化を見ます。水が上がったとき、すっぱくなったときの直し方を覚えます。</p>
+        </li>
+        <li>
+          <h3><span class="week-no">第3週</span>漬ける</h3>
+          <p>きゅうり、なす、にんじんを本漬けします。下ごしらえと、取り出す頃合いを確かめます。</p>
+        </li>
+        <li>
+          <h3><span class="week-no">第4週</span>続ける</h3>
+          <p>旅行で家を空けるとき、夏と冬の手入れ、糠の足し方。講座のあとも続けるための段取りを作ります。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="kit" aria-labelledby="kit-title">
+      <div class="wrap kit-grid">
+        <div>
+          <h2 id="kit-title">申し込むと届くもの</h2>
+          <p>開講の3日前までに、道具一式をお送りします。野菜だけ、ご自分で用意してください。</p>
+        </div>
+        <dl class="kit-list">
+          <div><dt>炒りぬか 1kg</dt><dd>仕込みに使う量です。</dd></div>
+          <div><dt>足しぬか 500g</dt><dd>水分が増えたときに足します。</dd></div>
+          <div><dt>ほうろうの容器(3リットル)</dt><dd>冷蔵庫の野菜室に入る大きさです。</dd></div>
+          <div><dt>粗塩、昆布、唐辛子</dt><dd>最初の仕込みの分量に量ってあります。</dd></div>
+          <div><dt>手入れの手帳</dt><dd>毎日の様子を書きとめる、4週間分の記録帳です。</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap terms" aria-labelledby="terms-title">
+      <h2 id="terms-title">日程と受講料</h2>
+      <div class="term-table-wrap">
+        <table class="term-table">
+          <thead>
+            <tr><th scope="col">期</th><th scope="col">集まりの日(土曜 20時〜21時)</th><th scope="col">申込のしめきり</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2027年1月期</th><td>1月9日、16日、23日、30日</td><td>1月3日(日)</td></tr>
+            <tr><th scope="row">2027年2月期</th><td>2月6日、13日、20日、27日</td><td>1月31日(日)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="price">
+        <p class="price-main"><span class="price-figure">9,800</span>円<small>(税込)</small></p>
+        <ul>
+          <li>道具一式と送料を含みます</li>
+          <li>集まりの録画は、期の終わりから30日間見られます</li>
+          <li>開講の7日前までは、全額をお返しします</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="teacher" aria-labelledby="teacher-title">
+      <div class="wrap teacher-grid">
+        <div class="teacher-mark" aria-hidden="true">糠</div>
+        <div>
+          <h2 id="teacher-title">教える人</h2>
+          <p class="teacher-name">見本 ふみ</p>
+          <p>台所の隅で、祖母から受けついだぬか床の世話を続けています。むずかしい言葉は使わず、「今日はこのにおいなら大丈夫」と言える感覚を、一緒に育てる講座にしました。</p>
+          <p class="teacher-note">この人物は、見本のために用意した架空の講師です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details>
+        <summary>毎日、混ぜないといけませんか</summary>
+        <p>冷蔵庫に入れておけば、3日に一度で足ります。常温に置く場合は、1日に一度混ぜます。暮らしに合うやり方を、第1週で決めます。</p>
+      </details>
+      <details>
+        <summary>においが心配です</summary>
+        <p>ふたの閉まる容器をお送りします。手入れができていれば、強いにおいは出ません。においが変わったときの直し方は、第2週で扱います。</p>
+      </details>
+      <details>
+        <summary>集まりに出られない週があります</summary>
+        <p>録画を後から見られます。質問は、受講者用の掲示板にいつでも書きこめます。</p>
+      </details>
+      <details>
+        <summary>パソコンがなくても受けられますか</summary>
+        <p>スマートフォンだけで受けられます。手元を映すことはないので、台所に置いて聞くだけでも大丈夫です。</p>
+      </details>
+    </section>
+
+    <section class="apply" id="apply" aria-labelledby="apply-title">
+      <div class="wrap apply-grid">
+        <div>
+          <h2 id="apply-title">申し込む</h2>
+          <p>送信すると、受講料のお支払い方法と、道具の届け先をうかがうメールが届きます。</p>
+          <p class="apply-demo">見本のページのため、入力した内容は送信も保存もされません。画面の動きだけを確かめられます。</p>
+        </div>
+        <form id="apply-form" novalidate>
+          <div class="field">
+            <label for="f-name">お名前</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name">
+            <p class="error" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">メールアドレス</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-email">
+            <p class="error" id="e-email" hidden></p>
+          </div>
+          <fieldset class="field">
+            <legend>参加する期</legend>
+            <label class="radio"><input type="radio" name="term" value="2027-01"> 2027年1月期(1月9日から)</label>
+            <label class="radio"><input type="radio" name="term" value="2027-02"> 2027年2月期(2月6日から)</label>
+            <p class="error" id="e-term" hidden></p>
+          </fieldset>
+          <div class="field">
+            <label for="f-note">ご質問 <span class="optional">書かなくても申し込めます</span></label>
+            <textarea id="f-note" name="note" rows="3" aria-describedby="e-note"></textarea>
+            <p class="error" id="e-note" hidden></p>
+          </div>
+          <div class="field hp" aria-hidden="true">
+            <label for="f-website">この欄は空のままにしてください</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" name="agree"> 日程と、返金のきまりを確認しました</label>
+            <p class="error" id="e-agree" hidden></p>
+          </div>
+          <button class="button" type="submit">申し込む</button>
+          <p class="notice" id="notice" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>このページは、申込ページの制作見本です。「糠と手の教室」と講座の内容、日程、料金、講師はすべて架空のものです。</p>
+      <p><a href="https://github.com/neloqir-dev/course-landing-page">このページの作りと説明(GitHub)</a></p>
+    </div>
+  </footer>
+
+  <a class="sticky-cta" href="#apply">申し込む<span>9,800円(税込)</span></a>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
